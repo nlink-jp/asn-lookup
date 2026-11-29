@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The `get_usage` manual's recovery table had no row for `internal_error`,
+  which a result that cannot be encoded answers since v0.5.0 (no result
+  today can fail to); it has one now, and a test holds every code the
+  server answers to a row of the table, not only to a mention.
+
 ## [0.5.0] - 2026-11-28
 
 ### Changed

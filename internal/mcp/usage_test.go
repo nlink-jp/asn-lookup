@@ -23,11 +23,20 @@ func TestUsageDocumentsEveryTool(t *testing.T) {
 	for _, term := range []string{
 		"prefixes", "has_more", "prefix_count",
 		"offset", "IPINFO_TOKEN", "update_db",
-		"invalid_arguments", "missing_argument", "one_of",
-		CodeNoDatabase, CodeDatabaseError, CodeNoToken, CodeUpdateFailed,
+		"one_of",
 	} {
 		if !strings.Contains(usageMarkdown, term) {
 			t.Errorf("usage.md missing key term %q", term)
+		}
+	}
+	// Every code a tool answers has a row in the recovery table, not only a
+	// mention somewhere: the table is what a client reads by code.
+	for _, code := range []string{
+		"invalid_arguments", "missing_argument", "internal_error",
+		CodeNoDatabase, CodeDatabaseError, CodeNoToken, CodeUpdateFailed,
+	} {
+		if !strings.Contains(usageMarkdown, "| `"+code+"`") {
+			t.Errorf("usage.md's recovery table has no row for %q", code)
 		}
 	}
 }

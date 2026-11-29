@@ -1,6 +1,7 @@
 package mcp
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/nlink-jp/mcptool"
@@ -66,7 +67,8 @@ func TestAMissingOneOfIsMissingArgument(t *testing.T) {
 	for tool, want := range map[string][]any{"lookup_ip": {"ip", "ips"}, "lookup_asn": {"asn", "asns"}} {
 		e := toolErr(t, cl, tool, `{}`)
 		got, _ := e.Details["one_of"].([]any)
-		if e.Code != mcptool.CodeMissingArgument || len(got) != 2 || got[0] != want[0] || got[1] != want[1] {
+		msg := fmt.Sprintf("provide '%s' (string) or '%s' (array of strings)", want[0], want[1])
+		if e.Code != mcptool.CodeMissingArgument || len(got) != 2 || got[0] != want[0] || got[1] != want[1] || e.Message != msg {
 			t.Errorf("%s: %+v", tool, e)
 		}
 	}

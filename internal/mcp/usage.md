@@ -70,6 +70,7 @@ nothing is silently dropped.
 | Symptom (error `code`, or result) | What it means | What to do |
 |---|---|---|
 | `invalid_arguments` | An argument this tool does not declare (usually a typo), or one of the wrong JSON type (an ASN must be a string, `limit`/`offset` integers); `details.argument` names it | Fix that argument and call again |
+| `internal_error` | A failure of the server's own (a result that could not be encoded), not caused by the arguments | Report it; calling again will not help |
 | `missing_argument`, `details.one_of` | Neither `ip` nor `ips` (`asn` nor `asns`) was given | Give one of the arguments named |
 | `no_database` | The index has not been built | Call `update_db` (needs a token) |
 | `database_error` | The index exists but cannot be read | Call `update_db` to rebuild it |

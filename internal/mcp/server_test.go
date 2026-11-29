@@ -108,7 +108,7 @@ func TestToolsCallNoDBHint(t *testing.T) {
 	cl := open(t, newEngine(t, false)) // no DB file written
 	for _, tc := range [][2]string{{"lookup_ip", `{"ip":"8.8.8.8"}`}, {"lookup_asn", `{"asn":"AS15169"}`}, {"db_status", ``}} {
 		e := toolErr(t, cl, tc[0], tc[1])
-		if e.Code != CodeNoDatabase || !strings.Contains(e.Message, "update_db") {
+		if e.Code != CodeNoDatabase || !strings.HasSuffix(e.Message, "\nCall the update_db tool to download the IPinfo Lite database.") {
 			t.Errorf("%s: %+v, want no_database hinting update_db", tc[0], e)
 		}
 	}
