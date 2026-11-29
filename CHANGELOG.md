@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-29
+
 ### Fixed
 
 - The `get_usage` manual's recovery table had no row for `internal_error`,
