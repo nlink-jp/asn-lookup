@@ -41,7 +41,7 @@ This follows mcptool's migration policy (`docs/en/migration.md`, v0.1.3). What a
 
    - An unknown name or a wrong type is `invalid_arguments`, a missing required argument `missing_argument` (mcptool).
    - The messages keep today's sentences (`no_database`'s prompt to call `update_db` included).
-3. **Serving (policy §2.3)**: `cmdMCP` builds the server with `mcp.New(e, version)` and runs it with `serve.Run`. `notifyContext`, `mcpStdin` and `mcpStdout` go; the signal test uses `serve.NotifyContext`, and streams pass through `serve.Options`.
+3. **Serving (policy §2.3)**: `cmdMCP` builds the server with `mcp.New(e, version)` and runs it with `serve.Run`. `notifyContext`, `mcpStdin` and `mcpStdout` go; the signal test uses `serve.NotifyContext`, and streams pass through `serve.Options`. mcptool's default options (`Workers` 1, `QueueDepth` 256, a logger of Warn and above to stderr) are today's values (ADR-0001's decision 2).
 4. **Tests (policy §5)**:
    - tool tests are rewritten on `tooltest`;
    - one `tooltest.ProbeMatrix` and one `tooltest.SchemaContract` (no tool returns a path);
@@ -56,6 +56,7 @@ This follows mcptool's migration policy (`docs/en/migration.md`, v0.1.3). What a
 - `<`, `>` and `&` arrive unescaped — an AS name's `&` arrives as `&`, not `\u0026`.
 - An argument error is `{code, message, details}` JSON instead of plain text (`arguments: json: unknown field "…"`): `invalid_arguments`, the name in `details.argument`, worded `unknown argument "…"` or `argument "…" must be …`.
 - With several problems in one call, the first one reported may change (unknown → missing → type).
+- A result that cannot be encoded (none of today's results can fail to) is mcptool's `internal_error`, not the plain-text `encode result: …`; the manual's recovery table gained its row in v0.5.1.
 - The failures answered as plain text are the table's codes, as JSON.
 - The manual's (`usage.md`) recovery table is rewritten to be read by code, not by wording.
 
