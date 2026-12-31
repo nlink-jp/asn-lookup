@@ -18,7 +18,7 @@ make vuln            # govulncheck over the build; `make package` runs it first 
 make verify-release  # gate: notarized, fresh, runs at this version, clean linux archives (run before upload)
 ```
 
-Go 1.27.4+. **No third-party dependencies** — the standard library, plus
+Go 1.27.5+. **No third-party dependencies** — the standard library, plus
 nlink-jp modules written on the same rule (`github.com/nlink-jp/mcp` and
 `github.com/nlink-jp/mcptool`,
 organization ADR-030).
